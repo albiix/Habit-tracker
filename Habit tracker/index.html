@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System | Daily Quest Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="bg-grid"></div>
+<div class="particles" id="particles"></div>
+
+<div class="system-boot" id="boot">
+  <div class="boot-content">
+    <div class="boot-logo">SYSTEM</div>
+    <div class="boot-sub">INITIALIZING DAILY QUEST PROTOCOL...</div>
+    <div class="boot-bar"><div class="boot-fill" id="bootFill"></div></div>
+    <div class="boot-text" id="bootText">Loading hunter data...</div>
+  </div>
+</div>
+
+<div class="app" id="app" style="display:none">
+
+  <header class="hud-header">
+    <div class="header-left">
+      <div class="system-badge">SYSTEM</div>
+      <div class="header-title">
+        <div class="title-main">DAILY QUEST LOG</div>
+        <div class="title-sub">HUNTER PROGRESS TRACKER</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="hud-date" id="hudDate"></div>
+      <div class="month-nav">
+        <button class="nav-btn" id="prevBtn">&#9664;</button>
+        <div class="month-display" id="monthDisplay"></div>
+        <button class="nav-btn" id="nextBtn">&#9654;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="rank-bar">
+    <div class="rank-item" id="rank-badge">
+      <div class="rank-label">HUNTER RANK</div>
+      <div class="rank-value" id="rankVal">E</div>
+    </div>
+    <div class="rank-xp">
+      <div class="xp-header">
+        <span class="rank-label">DAILY EXP</span>
+        <span class="xp-pct" id="xpPct">0%</span>
+      </div>
+      <div class="xp-track">
+        <div class="xp-fill" id="xpFill"></div>
+        <div class="xp-glow" id="xpGlow"></div>
+      </div>
+      <div class="xp-label">MONTHLY PROGRESS</div>
+      <div class="xp-track" style="margin-top:4px">
+        <div class="xp-fill monthly" id="monthFill"></div>
+      </div>
+      <div class="xp-label" id="monthPctLabel">0%</div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-val" id="statToday">0</div><div class="stat-lbl">TODAY</div></div>
+      <div class="stat-box"><div class="stat-val" id="statTotal">0</div><div class="stat-lbl">TOTAL</div></div>
+      <div class="stat-box"><div class="stat-val" id="statStreak">0</div><div class="stat-lbl">STREAK</div></div>
+      <div class="stat-box"><div class="stat-val" id="statRate">0%</div><div class="stat-lbl">RATE</div></div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="quest-panel">
+      <div class="panel-header">
+        <div class="panel-title">DAILY QUESTS</div>
+        <div class="panel-hint">[ CLICK CELL TO COMPLETE ]</div>
+      </div>
+      <div class="table-wrap" id="tableWrap"></div>
+    </div>
+
+    <div class="side-panel">
+      <div class="analytics-block">
+        <div class="panel-header"><div class="panel-title">QUEST ANALYTICS</div></div>
+        <div class="habit-bars" id="habitBars"></div>
+      </div>
+
+      <div class="analytics-block">
+        <div class="panel-header"><div class="panel-title">DAILY POWER LEVEL</div></div>
+        <div class="chart-wrap">
+          <canvas id="dayChart" role="img" aria-label="Daily completion rate chart">Daily habit completion over the month.</canvas>
+        </div>
+      </div>
+
+      <div class="analytics-block">
+        <div class="panel-header"><div class="panel-title">ACTIVITY MATRIX</div></div>
+        <div class="heatmap" id="heatmap"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="level-up-overlay" id="levelUp">
+    <div class="level-up-box">
+      <div class="lu-top">LEVEL UP</div>
+      <div class="lu-rank" id="luRank">D</div>
+      <div class="lu-text">RANK ACHIEVED</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
